@@ -1,8 +1,13 @@
 name: PR labels
 
+# No `opened`/`reopened`: a PR created together with its label fires `opened`
+# (payload without the label) and `labeled` at once, and GitHub does not
+# guarantee which of the two runs the required check counts. The `labeled`
+# event alone covers that case. A PR without any label gets no run, so the
+# required check stays "expected" and blocks the merge until a label is set.
 on:
   pull_request:
-    types: [opened, reopened, labeled, unlabeled, synchronize]
+    types: [labeled, unlabeled, synchronize]
 
 permissions: {}
 
