@@ -6,6 +6,13 @@ on:
 
 permissions: {}
 
+# A PR created together with its label fires `opened` (payload without the
+# label) and `labeled` almost at once. Serialise the runs per PR so the one
+# with the newest label state always finishes last and decides the check.
+concurrency:
+  group: pr-labels-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   require-release-label:
     runs-on: ubuntu-latest
